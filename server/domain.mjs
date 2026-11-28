@@ -44,3 +44,56 @@ export function setRoomStatus(rooms, roomId, status) {
     item.id === roomId ? { ...item, status } : item,
   )
 }
+
+export const DEFAULT_MAX_CLASSES = 2
+export const MAX_CLASS_NAME_LENGTH = 60
+export const MAX_THEME_LENGTH = 200
+
+// Substitui a lista de turmas que apresentam na sala. Cada turma tem seu tema.
+export function setRoomClasses(rooms, roomId, classes) {
+  const room = findRoom(rooms, roomId)
+
+  if (!Array.isArray(classes)) {
+    throw new DomainError(400, 'INVALID_CLASSES', 'Envie a lista de turmas da sala.')
+  }
+
+  const maxClasses = room.maxClasses ?? DEFAULT_MAX_CLASSES
+  if (classes.length > maxClasses) {
+    throw new DomainError(
+      400,
+      'TOO_MANY_CLASSES',
+      `${room.name} comporta no máximo ${maxClasses} ${maxClasses === 1 ? 'turma' : 'turmas'}.`,
+    )
+  }
+
+  const seen = new Set()
+  const normalized = classes.map((item) => {
+    const turma = typeof item?.turma === 'string' ? item.turma.trim() : ''
+    const tema = typeof item?.tema === 'string' ? item.tema.trim() : ''
+
+    if (!turma || turma.length > MAX_CLASS_NAME_LENGTH) {
+      throw new DomainError(
+        400,
+        'INVALID_CLASS_NAME',
+        `Informe o nome da turma (até ${MAX_CLASS_NAME_LENGTH} caracteres).`,
+      )
+    }
+    if (!tema || tema.length > MAX_THEME_LENGTH) {
+      throw new DomainError(
+        400,
+        'INVALID_CLASS_THEME',
+        `Informe o tema da turma ${turma} (até ${MAX_THEME_LENGTH} caracteres).`,
+      )
+    }
+
+    const key = turma.toLocaleLowerCase('pt-BR')
+    if (seen.has(key)) {
+      throw new DomainError(400, 'DUPLICATE_CLASS', `A turma ${turma} já está nesta sala.`)
+    }
+    seen.add(key)
+
+    return { turma, tema }
+  })
+
+  return rooms.map((item) => (item.id === roomId ? { ...item, classes: normalized } : item))
+}

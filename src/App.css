@@ -1,65 +1,65 @@
-.campus-map {
-  min-height: 480px;
-  background-color: #0d1526;
-  background-image:
-    linear-gradient(rgba(143, 160, 188, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 160, 188, 0.09) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.campus-path {
-  position: absolute;
-  z-index: 0;
-  border-radius: 999px;
-  background: #56647f;
-}
-
-.campus-path-diagonal {
-  transform: rotate(-26.95deg);
-}
-
-.campus-path-vertical-end {
-  border-radius: 0 0 999px 999px;
-}
-
-.campus-path-horizontal {
-  border-radius: 0 999px 999px 0;
-}
-
+/* Cards de sala no mapa: quadrados arredondados como os da logo do IFMA. */
 .map-room {
-  z-index: 1;
-  font-family: inherit;
-}
-
-.map-room-available {
-  border-color: rgba(52, 211, 153, 0.75);
-  background: rgba(16, 125, 91, 0.94);
-}
-
-.map-room-occupied {
-  border-color: rgba(251, 191, 36, 0.85);
-  background: rgba(153, 94, 16, 0.96);
-}
-
-.map-room-blocked {
-  border-color: rgba(148, 163, 184, 0.75);
-  background: rgba(71, 85, 105, 0.96);
+  min-width: 96px;
+  min-height: 100px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .map-room:hover {
-  filter: brightness(1.15);
+  transform: translateY(-2px);
 }
 
-.map-room:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+.map-room-available {
+  background: #1f7a33;
+  color: #ffffff;
 }
 
-.campus-entry {
-  left: 2.376%;
-  top: 88.367%;
-  width: 31.287%;
-  height: 10%;
-  border-color: rgba(96, 165, 250, 0.7);
-  background: #2b5f95;
+.map-room-occupied {
+  background: #f5b400;
+  color: #2a1f00;
+}
+
+.map-room-blocked {
+  background: repeating-linear-gradient(135deg, #dde3df 0 8px, #eef2ef 8px 16px);
+  color: #3d4a41;
+}
+
+.map-room-selected {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #142018;
+}
+
+.map-room-dimmed {
+  opacity: 0.25;
+}
+
+/* Marcador do status na legenda e nos cards, para não depender só da cor. */
+.status-swatch-blocked {
+  background: repeating-linear-gradient(135deg, #c9d1cb 0 3px, #eef2ef 3px 6px);
+  border: 1px solid #c9d1cb;
+}
+
+/* Mapa do campus em planta: tudo escala com a largura do mapa (unidades cqw). */
+.campus-map {
+  container-type: inline-size;
+}
+
+.campus-map .campus-map-room {
+  min-width: 0;
+  min-height: 0;
+}
+
+.campus-map-room-name {
+  font-size: clamp(13px, 2.1cqw, 24px);
+}
+
+.campus-map-room-status {
+  font-size: clamp(9px, 1.05cqw, 12px);
+}
+
+.campus-map-space {
+  font-size: clamp(10px, 1.15cqw, 14px);
+}
+
+.campus-map-label {
+  font-size: clamp(9px, 0.95cqw, 12px);
 }

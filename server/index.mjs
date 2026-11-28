@@ -11,7 +11,7 @@ import {
   sessionCookie,
 } from './auth.mjs'
 import { createPool } from './database.mjs'
-import { DomainError, setRoomStatus } from './domain.mjs'
+import { DomainError, setRoomClasses, setRoomStatus } from './domain.mjs'
 import { PostgresRoomStore } from './postgres-store.mjs'
 
 const rootPath = resolve(fileURLToPath(new URL('../', import.meta.url)))
@@ -73,6 +73,17 @@ function getSessionToken(request) {
   return parseCookies(request.headers.cookie).get(SESSION_COOKIE)
 }
 
+function isAllowedDevelopmentOrigin(origin) {
+  if (process.env.NODE_ENV === 'production') return false
+
+  const configuredOrigins = process.env.SNCT_DEV_ORIGINS
+  const allowedOrigins = configuredOrigins
+    ? configuredOrigins.split(',').map((value) => value.trim())
+    : ['http://localhost:5173', 'http://127.0.0.1:5173']
+
+  return allowedOrigins.includes(origin)
+}
+
 function assertSameOrigin(request) {
   const origin = request.headers.origin
   if (!origin) return
@@ -84,7 +95,10 @@ function assertSameOrigin(request) {
     throw new DomainError(403, 'INVALID_ORIGIN', 'Origem não autorizada.')
   }
 
-  if (originUrl.host !== request.headers.host || !['http:', 'https:'].includes(originUrl.protocol)) {
+  if (
+    !['http:', 'https:'].includes(originUrl.protocol) ||
+    (originUrl.host !== request.headers.host && !isAllowedDevelopmentOrigin(originUrl.origin))
+  ) {
     throw new DomainError(403, 'INVALID_ORIGIN', 'Origem não autorizada.')
   }
 }
@@ -199,7 +213,7 @@ export function createApiServer(store, auth, { serveFrontend = false } = {}) {
         return
       }
 
-      const roomMatch = pathname.match(/^\/api\/rooms\/([^/]+)(?:\/status)?$/)
+      const roomMatch = pathname.match(/^\/api\/rooms\/([^/]+)(?:\/(status|classes))?$/)
       if (roomMatch) {
         let roomId
         try {
@@ -208,8 +222,9 @@ export function createApiServer(store, auth, { serveFrontend = false } = {}) {
           throw new DomainError(400, 'INVALID_ROOM_ID', 'Identificador de sala inválido.')
         }
 
-        const isStatusResource = pathname.endsWith('/status')
-        if (request.method === 'GET' && !isStatusResource) {
+        const subresource = roomMatch[2]
+        const isStatusResource = subresource === 'status'
+        if (request.method === 'GET' && !subresource) {
           await requireUser(request, auth)
           const room = await store.getRoom(roomId)
           if (!room) {
@@ -225,6 +240,17 @@ export function createApiServer(store, auth, { serveFrontend = false } = {}) {
           const body = await readJsonBody(request)
           const rooms = await store.update((current) =>
             setRoomStatus(current, roomId, body?.status),
+          )
+          sendJson(response, 200, { rooms })
+          return
+        }
+
+        if (request.method === 'PUT' && subresource === 'classes') {
+          assertSameOrigin(request)
+          await requireUser(request, auth)
+          const body = await readJsonBody(request)
+          const rooms = await store.update((current) =>
+            setRoomClasses(current, roomId, body?.classes),
           )
           sendJson(response, 200, { rooms })
           return

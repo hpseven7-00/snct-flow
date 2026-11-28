@@ -95,6 +95,29 @@ test('API exige autenticação para salas e permite login/logout com cookie prot
   assert.match(logout.headers.get('set-cookie'), /Max-Age=0/)
 })
 
+test('API aceita a origem local do Vite durante o desenvolvimento', async (context) => {
+  if (process.env.NODE_ENV === 'production') {
+    context.skip('A origem do Vite só é permitida fora de produção.')
+  }
+
+  const server = createApiServer(createTestStore(), createTestAuth())
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  context.after(() => new Promise((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()))
+  }))
+
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/auth/login`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      origin: 'http://127.0.0.1:5173',
+    },
+    body: JSON.stringify({ username: 'monitor', password: 'senha-forte' }),
+  })
+
+  assert.equal(response.status, 200)
+})
+
 test('monitores podem atualizar salas, mas só coordenadores cadastram contas', async (context) => {
   const store = createTestStore()
   const auth = createTestAuth()
@@ -163,6 +186,27 @@ test('monitores podem atualizar salas, mas só coordenadores cadastram contas', 
     body: JSON.stringify({ status: 'blocked' }),
   })
   assert.equal(invalidTransition.status, 200)
+
+  const classesUpdate = await fetch(`${baseUrl}/api/rooms/sala-a/classes`, {
+    method: 'PUT',
+    headers: {
+      cookie: 'snct_session=monitor-token',
+      origin: baseUrl,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({ classes: [{ turma: '2º A', tema: 'Mulheres na ciência' }] }),
+  })
+  assert.equal(classesUpdate.status, 200)
+  assert.deepEqual((await store.getRoom('sala-a')).classes, [
+    { turma: '2º A', tema: 'Mulheres na ciência' },
+  ])
+
+  const unauthenticatedClasses = await fetch(`${baseUrl}/api/rooms/sala-a/classes`, {
+    method: 'PUT',
+    headers: { origin: baseUrl, 'content-type': 'application/json' },
+    body: JSON.stringify({ classes: [] }),
+  })
+  assert.equal(unauthenticatedClasses.status, 401)
 })
 
 test('as regras de negócio permanecem aplicadas na camada da API', async () => {

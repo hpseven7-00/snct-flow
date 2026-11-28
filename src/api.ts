@@ -1,11 +1,18 @@
 export type RoomStatus = 'available' | 'occupied' | 'blocked'
 
+export type RoomClass = {
+  turma: string
+  tema: string
+}
+
 export type Room = {
   id: string
   name: string
   local: string
   status: RoomStatus
   presentations: string[]
+  classes: RoomClass[]
+  maxClasses: number
 }
 
 export type User = {
@@ -95,5 +102,15 @@ export async function updateRoomStatus(
   await request(`/api/rooms/${encodeURIComponent(roomId)}/status`, {
     method: 'PATCH',
     body: JSON.stringify({ status }),
+  })
+}
+
+export async function updateRoomClasses(
+  roomId: string,
+  classes: RoomClass[],
+): Promise<void> {
+  await request(`/api/rooms/${encodeURIComponent(roomId)}/classes`, {
+    method: 'PUT',
+    body: JSON.stringify({ classes }),
   })
 }

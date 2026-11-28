@@ -204,6 +204,43 @@ paths:
           $ref: '#/components/responses/Error'
         '409':
           $ref: '#/components/responses/Error'
+  /api/rooms/{roomId}/classes:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    put:
+      summary: Substitui as turmas que apresentam na sala
+      security:
+        - sessionCookie: []
+      description: >-
+        Envia a lista completa de turmas da sala, cada uma com seu tema. A lista
+        substitui a anterior; envie uma lista vazia para limpar a sala. O total
+        não pode passar de maxClasses (2 na maioria das salas, 4 na Sala de
+        Vídeo) e o nome da turma não pode se repetir na mesma sala.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                classes:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/RoomClass'
+              required: [classes]
+      responses:
+        '200':
+          description: Turmas atualizadas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomsResponse'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
 components:
   parameters:
     RoomId:
@@ -212,7 +249,7 @@ components:
       required: true
       schema:
         type: string
-      example: sala-a
+      example: sala-01
   schemas:
     User:
       type: object
@@ -244,7 +281,26 @@ components:
           type: array
           items:
             type: string
-      required: [id, name, local, status, presentations]
+        classes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomClass'
+        maxClasses:
+          type: integer
+          minimum: 1
+      required: [id, name, local, status, presentations, classes, maxClasses]
+    RoomClass:
+      type: object
+      properties:
+        turma:
+          type: string
+          maxLength: 60
+          example: 2º A
+        tema:
+          type: string
+          maxLength: 200
+          example: A participação das mulheres na biologia
+      required: [turma, tema]
     RoomsResponse:
       type: object
       properties:

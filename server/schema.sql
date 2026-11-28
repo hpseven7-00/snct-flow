@@ -29,3 +29,7 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   failed_count integer NOT NULL,
   window_started_at timestamptz NOT NULL
 );
+
+-- Turmas que apresentam em cada sala (lista de { turma, tema }) e o limite por sala.
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS classes jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE rooms ADD COLUMN IF NOT EXISTS max_classes integer NOT NULL DEFAULT 2;

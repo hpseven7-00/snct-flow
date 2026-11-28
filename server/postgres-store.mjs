@@ -7,6 +7,8 @@ import { ROOM_STATUSES } from './domain.mjs'
 const rootPath = resolve(fileURLToPath(new URL('../', import.meta.url)))
 const schemaPath = fileURLToPath(new URL('./schema.sql', import.meta.url))
 const seedPath = fileURLToPath(new URL('./seed-data.json', import.meta.url))
+const ROOM_COLUMNS =
+  'id, name, local, status, presentations, classes, max_classes AS "maxClasses"'
 
 export function migrateLegacyRooms(rooms) {
   if (!Array.isArray(rooms)) {
@@ -44,7 +46,9 @@ function validateRooms(rooms) {
       typeof room.local !== 'string' ||
       !ROOM_STATUSES.includes(room.status) ||
       !Array.isArray(room.presentations) ||
-      room.presentations.some((item) => typeof item !== 'string')
+      room.presentations.some((item) => typeof item !== 'string') ||
+      (room.classes !== undefined && !Array.isArray(room.classes)) ||
+      (room.maxClasses !== undefined && (!Number.isInteger(room.maxClasses) || room.maxClasses < 1))
     ) {
       throw new Error('Os dados iniciais contêm uma sala inválida.')
     }
@@ -70,6 +74,34 @@ async function loadInitialRooms() {
   const seed = JSON.parse(await readFile(seedPath, 'utf8'))
   validateRooms(seed)
   return seed
+}
+
+// Salas de demonstração das versões anteriores, substituídas pelas salas reais do campus.
+const LEGACY_DEMO_ROOM_IDS = ['sala-a', 'sala-b', 'sala-c', 'sala-d', 'sala-e', 'sala-f']
+
+// Garante que as salas do mapa do campus existam no banco sem alterar o status
+// das que já estão cadastradas.
+async function syncCampusRooms(client) {
+  const seed = JSON.parse(await readFile(seedPath, 'utf8'))
+  validateRooms(seed)
+
+  await client.query('DELETE FROM rooms WHERE id = ANY($1::text[])', [LEGACY_DEMO_ROOM_IDS])
+  for (const room of seed) {
+    await client.query(
+      `INSERT INTO rooms (id, name, local, status, presentations, max_classes)
+       VALUES ($1, $2, $3, $4, $5::jsonb, $6)
+       ON CONFLICT (id) DO UPDATE
+         SET name = EXCLUDED.name, local = EXCLUDED.local, max_classes = EXCLUDED.max_classes`,
+      [
+        room.id,
+        room.name,
+        room.local,
+        room.status,
+        JSON.stringify(room.presentations),
+        room.maxClasses ?? 2,
+      ],
+    )
+  }
 }
 
 export class PostgresRoomStore {
@@ -102,6 +134,7 @@ export class PostgresRoomStore {
           )
         }
       }
+      await syncCampusRooms(client)
       await client.query('COMMIT')
     } catch (error) {
       await client.query('ROLLBACK')
@@ -115,14 +148,14 @@ export class PostgresRoomStore {
 
   async listRooms() {
     const { rows } = await this.#pool.query(
-      'SELECT id, name, local, status, presentations FROM rooms ORDER BY id',
+      `SELECT ${ROOM_COLUMNS} FROM rooms ORDER BY id`,
     )
     return rows
   }
 
   async getRoom(roomId) {
     const { rows } = await this.#pool.query(
-      'SELECT id, name, local, status, presentations FROM rooms WHERE id = $1',
+      `SELECT ${ROOM_COLUMNS} FROM rooms WHERE id = $1`,
       [roomId],
     )
     return rows[0]
@@ -133,14 +166,14 @@ export class PostgresRoomStore {
     try {
       await client.query('BEGIN')
       const { rows } = await client.query(
-        'SELECT id, name, local, status, presentations FROM rooms ORDER BY id FOR UPDATE',
+        `SELECT ${ROOM_COLUMNS} FROM rooms ORDER BY id FOR UPDATE`,
       )
       const nextRooms = transform(rows)
       validateRooms(nextRooms)
       for (const room of nextRooms) {
         await client.query(
-          'UPDATE rooms SET status = $2, updated_at = now() WHERE id = $1',
-          [room.id, room.status],
+          'UPDATE rooms SET status = $2, classes = $3::jsonb, updated_at = now() WHERE id = $1',
+          [room.id, room.status, JSON.stringify(room.classes ?? [])],
         )
       }
       await client.query('COMMIT')

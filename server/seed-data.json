@@ -1,44 +1,14 @@
 [
-  {
-    "id": "sala-a",
-    "name": "Sala A",
-    "local": "Bloco 01",
-    "status": "available",
-    "presentations": ["Robótica", "Química aplicada"]
-  },
-  {
-    "id": "sala-b",
-    "name": "Sala B",
-    "local": "Bloco 01",
-    "status": "occupied",
-    "presentations": ["Biologia", "Saúde"]
-  },
-  {
-    "id": "sala-c",
-    "name": "Sala C",
-    "local": "Bloco 02",
-    "status": "available",
-    "presentations": ["Tecnologia", "Engenharia"]
-  },
-  {
-    "id": "sala-d",
-    "name": "Sala D",
-    "local": "Bloco 02",
-    "status": "occupied",
-    "presentations": ["Astronomia"]
-  },
-  {
-    "id": "sala-e",
-    "name": "Sala E",
-    "local": "Bloco 03",
-    "status": "blocked",
-    "presentations": ["Sustentabilidade"]
-  },
-  {
-    "id": "sala-f",
-    "name": "Sala F",
-    "local": "Bloco 03",
-    "status": "available",
-    "presentations": ["Matemática", "Geografia"]
-  }
+  { "id": "sala-01", "name": "Sala 01", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-02", "name": "Sala 02", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-03", "name": "Sala 03", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-04", "name": "Sala 04", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-05", "name": "Sala 05", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-06", "name": "Sala 06", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-07", "name": "Sala 07", "local": "Bloco 04", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-08", "name": "Sala 08", "local": "Bloco 04", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-09", "name": "Sala 09", "local": "Bloco 04", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-10", "name": "Sala 10", "local": "Bloco 04", "status": "available", "presentations": [], "maxClasses": 2 },
+  { "id": "sala-de-video", "name": "Sala de Vídeo", "local": "Bloco 03", "status": "available", "presentations": [], "maxClasses": 4 },
+  { "id": "sala-zoo", "name": "Sala Zoo", "local": "Próximo ao estacionamento", "status": "available", "presentations": [], "maxClasses": 2 }
 ]
