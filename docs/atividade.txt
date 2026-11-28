@@ -1,0 +1,41 @@
+Objetivo: Concluir o desenvolvimento da aplicação, validar a solução junto ao parceiro da comunidade e apresentar os resultados alcançados.
+
+Descrição: Nesta etapa final, as equipes deverão concluir o desenvolvimento da solução proposta, disponibilizando uma aplicação web funcional, validada junto ao cliente ou parceiro da comunidade e apta a atender aos objetivos definidos no planejamento do projeto. Além da entrega técnica, as equipes deverão apresentar os resultados obtidos, demonstrando o impacto da solução desenvolvida, as decisões adotadas durante o processo de desenvolvimento e as lições aprendidas ao longo do semestre.
+
+Entrega: O repositório Git deverá conter a versão final do projeto, incluindo:
+
+·        código-fonte completo e atualizado da aplicação;
+
+·        documentação técnica atualizada;
+
+·        instruções de instalação e execução da aplicação (README);
+
+·        scripts de criação e configuração do banco de dados (quando aplicável);
+
+·        demais artefatos necessários para a execução da solução.
+
+Quando a aplicação estiver publicada, deverá ser informado o link do ambiente de produção ou demonstração.
+
+Também deverão ser entregues:
+
+·        manual simplificado do usuário (PDF ou vídeo curto);
+
+·        apresentação em formato Pitch (slides);
+
+·        vídeo demonstrando o funcionamento da aplicação.
+
+Também deverá ser entregue a Versão Final do Documento Técnico do Projeto, consolidando todas as etapas desenvolvidas ao longo do semestre e preservando o conteúdo das versões anteriores. O documento deverá conter, além dos elementos já apresentados nas TEDs anteriores, no mínimo:
+
+·        evolução do projeto;
+
+·        validação da solução junto ao cliente ou comunidade;
+
+·        resultados obtidos;
+
+·        melhorias implementadas ao longo do desenvolvimento;
+
+·        principais dificuldades encontradas e respectivas soluções;
+
+·        considerações finais;
+
+atualização do Histórico de Versões.
