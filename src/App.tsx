@@ -426,7 +426,7 @@ function App() {
             </section>
 
             <section className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.8fr)_minmax(340px,1fr)]">
-              <div className="rounded-panel border border-line bg-surface p-5 shadow-card sm:p-6">
+              <div className="min-w-0 rounded-panel border border-line bg-surface p-5 shadow-card sm:p-6">
                 <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className={SECTION_LABEL}>Mapa do campus</p>
