@@ -2,6 +2,13 @@
 
 O SNCT Flow apoia a gestão do fluxo de visitantes em eventos científicos, como a Semana Nacional de Ciência e Tecnologia. Monitores veem o mesmo mapa de salas e registram entradas, saídas e bloqueios.
 
+Desenvolvido para a SNCT do **IFMA Campus São Raimundo das Mangabeiras**.
+
+## Demonstração e materiais
+
+- 🎬 **Vídeo de demonstração:** https://www.youtube.com/watch?v=d4r94BxQTlM
+- 📘 **Manual do usuário:** [`docs/Manual-do-Usuario.pdf`](./docs/Manual-do-Usuario.pdf)
+
 ## Arquitetura para vários monitores
 
 - **Interface:** React, TypeScript, Vite e Tailwind CSS.
@@ -9,7 +16,7 @@ O SNCT Flow apoia a gestão do fluxo de visitantes em eventos científicos, como
 - **Banco compartilhado:** PostgreSQL para salas, contas, tentativas de login e sessões.
 - **Autenticação:** contas individuais, sessão opaca em cookie `HttpOnly`, `SameSite=Strict`, senha derivada com `scrypt`; o coordenador cadastra contas de monitores.
 - **Sincronização:** a interface consulta as salas a cada 5 segundos e após cada alteração. Todos os monitores leem e atualizam o estado compartilhado no PostgreSQL.
-- **Mapa:** proporção 1010 × 980, com estado disponível, ocupado ou bloqueado.
+- **Mapa:** planta real do campus (proporção 1315 × 1052), com 12 salas clicáveis no estado disponível, ocupado ou bloqueado.
 - **Contrato da API:** OpenAPI 3 em [`docs/openapi.yaml`](./docs/openapi.yaml).
 - **Documento técnico:** [`docs/Documento-Tecnico-TED3.md`](./docs/Documento-Tecnico-TED3.md).
 
