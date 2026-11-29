@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Protótipo de alta fidelidade — SNCT Flow</title>
+<!--
+  Pranchas do protótipo de alta fidelidade do SNCT Flow, montadas com as telas
+  da interface (pasta telas/). As exportações em PNG ficam nesta mesma pasta.
+-->
+<style>
+  :root {
+    --ink: #142018; --ink2: #4A5A4F; --brand: #1F7A33; --brandDark: #145322;
+    --brandLight: #E6F4E8; --amber: #F5B400; --red: #C8191E; --page: #F3F6F3; --line: #DCE3DE;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #fff; font-family: 'Open Sans', Arial, sans-serif; color: var(--ink); }
+  .board { width: 1600px; padding: 48px 56px; background: var(--page); margin-bottom: 40px; }
+  .kicker { font-size: 14px; font-weight: 800; letter-spacing: .16em; color: var(--brand); text-transform: uppercase; }
+  h1 { margin: 6px 0 30px; font-size: 34px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; }
+  .screen { flex: 1; }
+  .browser { background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(20,32,24,.14); overflow: hidden; border: 1px solid var(--line); }
+  .bar { height: 28px; background: #E9EEEA; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #C9D1CB; display: block; }
+  .browser img { display: block; width: 100%; }
+  .cap { margin-top: 14px; font-size: 17px; font-weight: 800; }
+  .cap span { display: block; font-size: 14px; font-weight: 400; color: var(--ink2); margin-top: 4px; }
+  .phone { width: 300px; border-radius: 38px; background: #142018; padding: 12px; box-shadow: 0 12px 30px rgba(20,32,24,.22); }
+  .phone .scr { border-radius: 28px; overflow: hidden; background: #fff; height: 620px; }
+  .phone img { display: block; width: 100%; }
+  .side { flex: 0 0 360px; background: #fff; border-radius: 14px; border: 1px solid var(--line); padding: 26px; }
+  .side h2 { margin: 0 0 14px; font-size: 18px; }
+  .sw { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+  .sw b { display: block; width: 44px; height: 30px; border-radius: 8px; }
+  .sw small { display: block; color: var(--ink2); }
+  .type { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .type .a { font-size: 34px; font-weight: 800; }
+  .type .b { font-size: 15px; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<section class="board" id="hf-desktop">
+  <div class="kicker">SNCT Flow · Protótipo de alta fidelidade</div>
+  <h1>Computador: do login à gestão da equipe</h1>
+  <div class="row">
+    <div class="screen">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="telas/login.png" alt="Tela de login"></div>
+      <div class="cap">1. Login<span>Acesso individual de coordenador e monitores.</span></div>
+    </div>
+    <div class="screen" style="flex:1.6">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="telas/mapa.png" alt="Tela Mapa das salas"></div>
+      <div class="cap">2. Mapa das salas<span>Resumo, mapa real do campus e painel da sala selecionada.</span></div>
+    </div>
+    <div class="screen">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="telas/monitores.png" alt="Tela Monitores"></div>
+      <div class="cap">3. Monitores<span>Cadastro de contas, exclusivo do coordenador.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board" id="hf-mobile">
+  <div class="kicker">SNCT Flow · Protótipo de alta fidelidade</div>
+  <h1>Celular e identidade visual</h1>
+  <div class="row">
+    <div>
+      <div class="phone"><div class="scr"><img src="telas/celular-mapa.png" alt="Mapa no celular"></div></div>
+      <div class="cap">Resumo e mapa<span>Mapa com rolagem lateral.</span></div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr"><img src="telas/celular-painel.png" alt="Painel da sala no celular"></div></div>
+      <div class="cap">Painel da sala<span>Foto, movimentação e turmas.</span></div>
+    </div>
+    <div>
+      <div class="phone"><div class="scr"><img src="telas/celular-turmas.png" alt="Edição de turmas no celular"></div></div>
+      <div class="cap">Edição das turmas<span>Turma e tema, com limite por sala.</span></div>
+    </div>
+    <div class="side">
+      <h2>Paleta</h2>
+      <div class="sw"><b style="background:#1F7A33"></b><div>#1F7A33 · Verde principal<small>Marca e sala disponível</small></div></div>
+      <div class="sw"><b style="background:#F5B400"></b><div>#F5B400 · Amarelo<small>Sala ocupada</small></div></div>
+      <div class="sw"><b style="background:repeating-linear-gradient(135deg,#DDE3DF 0 6px,#EEF2EF 6px 12px);border:1px solid #C9D1CB"></b><div>Listrado cinza<small>Sala bloqueada</small></div></div>
+      <div class="sw"><b style="background:#C8191E"></b><div>#C8191E · Vermelho<small>Bloqueio e erros</small></div></div>
+      <div class="sw"><b style="background:#142018"></b><div>#142018 · Texto<small>Títulos e conteúdo</small></div></div>
+      <div class="type">
+        <div class="a">Open Sans</div>
+        <div class="b">Títulos em extra-negrito, textos em regular. Áreas de toque com no mínimo 44 px e cantos arredondados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
